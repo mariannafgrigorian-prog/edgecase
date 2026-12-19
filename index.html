@@ -1,0 +1,280 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EdgeCase · D · Проверка дизайна</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#202239;font:14px 'Segoe UI',sans-serif;--v:#6447df;--line:#e6e7ef}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer;background:white;border:1px solid var(--line);border-radius:10px;padding:10px 15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover{filter:brightness(.96);box-shadow:0 2px 6px #28205312}.primary{background:var(--v);color:white;border-color:transparent}.row,header,.brand,nav button,.tabs,.metric,.entry{display:flex;align-items:center;gap:12px}.between,header{justify-content:space-between}svg{vertical-align:middle;flex-shrink:0}nav{background:#19192d;color:#bbbcd1;width:218px;padding:26px 15px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;gap:5px}.brand{font:bold 23px Arial;letter-spacing:-1px;color:white;margin:0 11px 29px}.logo{background:#805cff;width:33px;height:33px;border-radius:10px;display:grid;place-items:center;transform:rotate(-5deg)}nav button{background:none;border:none;width:100%;justify-content:start;padding:12px;font-weight:500}nav button:hover,nav button.on{background:#353051;color:#fff}nav .primary{justify-content:center;margin-bottom:18px}nav small{margin:27px 12px 8px;color:#9191ac;font-weight:600}.bottom{margin-top:auto;border-top:1px solid #ffffff20;padding:20px 10px 0}.avatar{display:grid;place-items:center;border-radius:50%;background:#dfd7ff;color:#5432bb;width:37px;height:37px;font-weight:bold}main{margin-left:218px}header{background:white;border-bottom:1px solid var(--line);padding:16px 3.4%;min-height:66px}section{max-width:1510px;margin:auto;padding:28px 3.4%}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-.9px}h2{font-size:19px;letter-spacing:-.35px}h3{font-size:16px}p,small,.muted{color:#71748c;line-height:1.55}small{font-size:12px}p{margin-top:6px}.link{border:none;background:none;color:var(--v);padding:5px}.card,.metric{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 3px 8px #2b254303}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}.metrics{grid-template-columns:1.22fr repeat(3,1fr);gap:14px}.metric{padding:19px;gap:15px}.metric strong{display:block;font-size:27px;letter-spacing:-1px}.metric:first-child{background:#eeeafe;border-color:#e2dbfe}.ring{width:53px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--v) var(--pct),#ffddc6 0);mask:radial-gradient(transparent 49%,black 51%)}.dot{display:grid;place-items:center;width:42px;height:42px;border-radius:13px}.s0{color:#087958;background:#e4f8ef}.s1{color:#a66106;background:#fff2db}.s2{color:#c53b54;background:#ffe9ed}.s3{color:var(--v);background:#eeeaff}.tabs{gap:26px;border-bottom:1px solid #dddfea;margin-bottom:20px}.tabs button{border:none;background:none;padding:12px 0 15px;border-radius:0;color:#74778d}.tabs .active{color:var(--v);box-shadow:0 2px var(--v)}.split{grid-template-columns:1.35fr 1fr;align-items:start}.list{padding:0;overflow:hidden}.list>div{padding:18px}.entry{width:100%;text-align:left;border:none;border-top:1px solid #eeeef5;border-radius:0;padding:15px 17px;font-weight:500;justify-content:start;min-height:56px}.entry.selected{background:#f2efff;box-shadow:inset 3px 0 var(--v)}.code{color:#85879e;font:12px Consolas,monospace}.pill{margin-left:auto;white-space:nowrap;border-radius:30px;font-size:12px;padding:5px 10px;font-weight:600}.pill:before{content:'●';font-size:9px;margin-right:6px}.detail h2{margin:10px 0}.quote{padding:10px 14px;border-left:3px solid #b5a3ff;background:#f7f6fc;font-size:13px;line-height:1.55;margin:13px 0 18px}.preview{display:flex;gap:18px;align-items:center;margin:15px 0}.phone{width:151px;flex-shrink:0;border:4px solid #28283b;border-radius:21px;padding:10px;background:#f7f7fc;color:#1b1b2b;font:10px 'Segoe UI';height:258px;display:flex;flex-direction:column;box-shadow:0 6px 12px #28254817;text-align:left}.phone b{font-size:19px;text-align:center;margin:9px 0}.phone i{background:#ff2448;border-radius:8px;padding:9px;text-align:center;color:white;margin-top:auto;font-style:normal}.phone article{background:white;border-radius:9px;padding:10px 6px;line-height:1.7}.phone em{background:#ffd9df;color:#c21b3c;border-radius:50%;padding:8px;font-style:normal;margin:14px auto 4px}.checks{font-size:13px;line-height:1.5}.checks div{margin:10px 0;display:flex;gap:6px}.hint{background:#f2efff;padding:14px;border-radius:12px;color:#5639bf;line-height:1.5}.hero{background:#eae5ff;overflow:hidden;position:relative;padding:38px;border-radius:22px;margin:25px 0 32px}.hero h1{font-size:34px}.hero p{max-width:420px;margin:12px 0 24px}.art{position:absolute;right:9%;top:26px;transform:rotate(11deg) scale(1.25);transform-origin:top}.art:first-child{right:25%;transform:rotate(-9deg) scale(1.1);top:45px}.drop{display:grid;place-content:center;text-align:center;gap:10px;background:#faf9ff;border:2px dashed #d8d1f6;border-radius:14px;min-height:190px;margin:18px 0;cursor:pointer;color:var(--v)}.drop svg{margin:auto}input,textarea{width:100%;border:1px solid #dadce7;border-radius:10px;padding:14px;background:white;margin-top:12px}textarea{resize:vertical;height:130px}select{font-size:13px;padding:7px}.flow{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}.flow button{flex-direction:column;background:#fafaff;padding:18px}.flow .pill{margin:auto}.flow .missing{border:2px dashed #efabb8;background:#fff7f9;min-height:130px}.step{text-align:center;color:#9984ed;font-size:28px;padding:9px}.progress{height:8px;background:#f3e7df;border-radius:10px;margin:24px 0;overflow:hidden}.progress div{background:var(--v);height:100%;animation:load 2s linear forwards}@keyframes load{from{width:0}to{width:100%}}#toast{position:fixed;bottom:25px;left:50%;background:#222238;color:white;padding:14px 22px;border-radius:12px}button:focus-visible{outline:3px solid #ed632b}
+@media(max-width:1150px){nav{width:180px}main{margin-left:180px}.split{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.art:first-child{display:none}.art{right:5%}}
+@media(max-width:800px){nav{position:static;width:auto;flex-direction:row;align-items:center;overflow:auto;padding:9px}nav small,.bottom,nav .recent,.art{display:none}nav button,nav .primary,.brand{width:auto;margin:0;white-space:nowrap}main{margin:0}.grid:not(.metrics){grid-template-columns:1fr}.metric{padding:10px;gap:6px;font-size:12px}.metric strong{font-size:21px}.ring,.dot{width:32px}.between,header,.tabs{flex-wrap:wrap}.tabs{gap:12px}.tabs button{font-size:12px}.entry{padding:11px 8px;gap:6px;font-size:13px}.entry svg,.entry .code{display:none}.hero{padding:22px}.hero h1,h1{font-size:24px}.card:not(.list){padding:15px}.preview{flex-wrap:wrap}}
+</style><style>
+body{--v:#c64314;--line:#deded8;background:#f6f5f0;color:#21211f;font-family:"Segoe UI",sans-serif}nav{position:static;width:auto;flex-direction:row;align-items:center;padding:16px 3%;background:#21211f;color:#c5c4bf;gap:12px}nav button,nav .primary,.brand{width:auto;margin:0;white-space:nowrap}nav .primary{order:4;margin-left:auto;background:#ff683b;color:#161615;font-weight:650}nav .bottom,nav small,nav .recent,header{display:none}.brand{margin-right:38px;font-size:25px}.logo{background:#ff6536;color:#181815;transform:rotate(0);border-radius:50%}nav button.on,nav button:hover{background:#393936}button,.primary,select{border-radius:30px}.primary{background:#242421}main{margin:0}section{padding:30px 3%;max-width:1700px}h1{font-size:clamp(30px,3vw,54px);font-weight:550;letter-spacing:-.055em}h2{font-size:22px;letter-spacing:-.8px}p,small,.muted,.code{color:#74746c}.tabs{border-color:#d9d8d1;margin:17px 0 20px;gap:30px}.tabs button{color:#73736a}.tabs .active{color:#211f19;box-shadow:0 2px #ff602d}.card{border-radius:20px;box-shadow:none}.board{display:grid;grid-template-columns: minmax(320px, .99fr) minmax(370px,1.35fr) minmax(320px,1fr);gap:14px}.board>.card{min-width:0}.score{display:flex;align-items:center;gap:16px;margin-left:auto;margin-right:22px}.score strong{font:500 44px Arial;letter-spacing:-3px}.scale{display:flex;gap:3px;margin-top:8px}.scale i{height:13px;width:13px;background:#d7d6cf;border-radius:2px}.scale .yes{background:#348568}.scale .some{background:linear-gradient(90deg,#ff743e 50%,#d7d6cf 50%)}.entry{font-size:14px;min-height:53px;padding:14px;gap:10px;border-color:#efeee9}.entry.selected{background:#ffede3;box-shadow:inset 4px 0 #ff6026}.entry:hover{background:#f8f6f0}.entry svg{display:none}.entry .pill{font-size:0;background:none;padding:0}.entry .pill:before{font-size:14px;margin:0}.pill.s1{color:#b64913;background:#ffede0}.s2{color:#c7394c}.s3,.hint{background:#fff0e6;color:#a53910}.list>div{padding:19px 16px}.list select{max-width:128px}.legend{display:flex;justify-content:space-between;font-size:12px;gap:4px;border-top:1px solid var(--line)}.legend span{background:none}.legend b{font-size:15px}.stage{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-height:670px;overflow:hidden;padding:20px;background:radial-gradient(#39372c26 .85px,transparent 1px) 0 0/14px 14px,radial-gradient(ellipse at 48% 60%,#ffc397,transparent 68%),#e9e8e1;border-radius:20px}.stage>.row{width:100%;font-size:12px;font-weight:600}.stage button{padding:7px 12px;font-size:12px}.stage .phone{zoom:1.75}.device{width:254px;height:510px;background:#fbfbfa;border-radius:38px;border:6px solid #222;box-shadow:0 23px 36px #65371838,0 0 0 2px #898982;display:flex;flex-direction:column;padding:13px 15px 7px;text-align:center;font-size:12px;position:relative}.device:before{content:'';position:absolute;top:10px;left:34%;width:32%;height:19px;background:#111;border-radius:20px}.device:after{content:'';width:90px;height:4px;border-radius:9px;background:black;margin:12px auto 0}.face{border-radius:50%;width:62px;height:62px;display:grid;place-items:center;margin:26px auto 10px;background:linear-gradient(135deg,#ffcdd7,#ffa489);font-size:21px;font-weight:600}.device strong{font-size:30px;letter-spacing:-1.3px;margin:14px 0 20px}.account{text-align:left;padding:13px 9px;border-radius:13px;background:#f0f0ef}.device footer{background:#fe284c;color:white;font-weight:600;font-size:14px;padding:13px;border-radius:14px;margin-top:auto}.gap{position:relative;margin:12px 0;border:1.5px dashed #ef551d;border-radius:10px;height:61px;background:repeating-linear-gradient(135deg,#ff702510 0 6px,#ff702523 6px 8px)}.gap b{position:absolute;right:-15px;top:-12px;background:#ff632d;border-radius:50%;width:29px;height:29px;display:grid;place-items:center;color:white}.detail{padding:24px}.detail h2{margin:23px 0;font-size:29px;line-height:1.1;letter-spacing:-1px}.quote{background:none;border-left:2px solid #ff6737;padding:0 0 0 13px;font-size:15px;line-height:1.55}.checks{margin:20px 0;font-size:14px}.checks div{padding:9px 0;border-bottom:1px solid #efeee9;gap:12px}.hint{padding:18px;font-size:14px}.hint b{display:inline-block;margin-bottom:8px}.hero{background:linear-gradient(115deg,#ffdcca,#ffa174);padding:56px}.hero h1{font-size:42px}.hero p,.hero .link{color:#482014}.drop{background:#fffbf6;border-color:#f8bf9a}.flow button{background:#fffaf6}.progress div{background:#fe6830}.tag{font:12px Consolas,monospace;text-transform:uppercase;letter-spacing:1px;color:#68685e}
+@media(max-width:1110px){.board{grid-template-columns:1fr 1fr}.board .detail{grid-column:1/-1}.score{display:none}}
+@media(max-width:760px){.board{display:flex;flex-direction:column}.tabs{gap:14px}.brand{margin:0}nav{overflow:auto}.stage{min-height:630px}.hero{padding:20px}.hero h1{font-size:30px}.entry .code{display:block}.entry{min-height:44px}.detail h2{font-size:24px}}
+</style><style>
+body{--v:#b13b0e;--line:#e7e2dc;background:#f8f7f4;color:#24221f}
+nav{background:#22211f;padding:14px 3%}
+.brand{font:italic 900 29px Arial;letter-spacing:-2px;gap:8px}.logo{background:none;color:var(--acid);font:43px Arial;line-height:32px}.logo svg{display:none}.logo:before{content:'✳'}
+
+.logo{color:#ff8355}nav .primary{background:#ff895d}.primary{background:#262420}
+section{padding-top:27px}h1,.hero h1{font:normal clamp(40px,4.35vw,76px)/1.07 Impact,'Arial Narrow',sans-serif;letter-spacing:-.025em;text-transform:uppercase}h1 i{font:italic 1.07em/.9 Georgia;letter-spacing:-.08em;text-transform:none;color:#cab6ff;padding-right:10px}
+h1 i,.hero h1 i{color:#bb450e}.score strong{font:600 44px "Segoe UI",sans-serif;letter-spacing:-1px;color:#272420}.scale i{transform:none}.tabs .active{box-shadow:0 2px #ff672c;color:#ae3908}
+.stage,.hero{isolation:isolate;color:#15132a;border-radius:24px;background:radial-gradient(ellipse at 110% 15%,#f9c5ff 1%,transparent 55%),radial-gradient(ellipse at 0% 95%,#a2f5ff 0%,transparent 48%),radial-gradient(ellipse at 88% 95%,#7464ff 4%,transparent 60%),linear-gradient(140deg,#a898ff,#dec6ff 55%,#e1c0ff)}
+.stage .tag,.hero p,.hero .link{color:#27223e}.stage>.row{font:600 13px Consolas,monospace}.stage button{background:#ffffffde;border:none}.stage{border:1px solid #f2d5bf}
+.device{box-shadow:0 25px 40px #362a673b,0 0 0 2px #8f8995}.gap{border-color:#f85d26}.gap b{background:#fa5821}
+.entry .pill{background:none}.entry .pill:before{font-size:0;display:block;width:9px;height:9px;background:currentColor;border-radius:50%}
+.detail h2{font:700 33px/1.05 'Arial Narrow',Arial;letter-spacing:-1px}.quote{border-color:#ff8650}.hint{background:linear-gradient(112deg,#fff0e2,#fff4eb 60%,#ffeadb);color:#4f3022}.hint b,.link{color:#aa3909}.drop{background:linear-gradient(120deg,#ffede0,#fff6f1);border-color:#efa87d}.step{color:#c94c15}.hero{padding:48px}.hero h1{font-size:clamp(34px,3.8vw,60px);max-width:60%}.hero h1 i{color:#a53709}.hero .primary{background:#24221f;color:white}.hero .link{background:#ffffff9c;padding:10px 16px}.card h1{font:600 44px "Segoe UI",sans-serif;letter-spacing:-1px;color:#292522}
+@media(max-width:800px){.hero{padding:24px}.hero h1{max-width:100%}h1{font-size:36px}}
+
+
+.stage,.hero{background:linear-gradient(145deg,#ffdcc4,#ffeddd 47%,#ffcdab)}
+</style><nav></nav><main></main><div id="toast" hidden></div><script>
+const icons={plus:'M12 5v14M5 12h14',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',clock:'M3 12a9 9 0 1 0 3-7L3 8m0-5v5h5m4-1v6l4 2',ok:'M4 12l5 5L20 6',half:'M12 3a9 9 0 1 0 .01 0M12 3v18',no:'M5 5l14 14M19 5L5 19',right:'M9 5l7 7-7 7',file:'M5 3h10l4 4v14H5zM9 11h6m-6 4h6',up:'M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6',down:'M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5',map:'M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4',star:'M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3M19 2v6m-3-3h6',logo:'M3 8l9-5 9 5-9 5zM3 13l9 5 9-5M3 18l9 5 9-5'}
+const ico=(k,n=18)=>'<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
+
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const main=document.querySelector('main'),nav=document.querySelector('nav')
+let items=[],apiKey=false,data,selected=0,filter=-1,busy=false
+const labels=['Покрыто','Частично','Не найдено'],button=(s,action,cl='')=>'<button class="'+cl+'" onclick="'+action+'">'+s+'</button>'
+nav.innerHTML='<div class="brand"><span class="logo"></span>EdgeCase</div>'+button(ico('plus')+'Новая проверка',"location.hash='new'",'primary')+button(ico('grid')+'Мои проекты',"location.hash='projects'")+button('Демо',"location.href='/demo'")
+const demoMode=location.pathname==='/demo'
+let demoData
+async function demoRequest(path){
+ if(!demoData)demoData=fetch('/demo/data').then(r=>{if(!r.ok)throw Error('Не удалось загрузить демо');return r.json()})
+ const versions=await demoData
+ if(path==='list')return {items:versions,api:false}
+ const version=versions.find(v=>path==='report/'+v.id)
+ if(!version)throw Error('В демо доступны только две версии проекта «Линия».')
+ return version
+}
+function demoHome(){
+ const [first,second]=items
+ const count=compareRows(first.rows,second.rows).filter(p=>p.kind==='fixed').length
+ main.innerHTML=`<section class="demoHome">
+ <div class="row between"><div><h1>Линия · Перевод по СБП</h1><p>Демо-проект · Один сценарий, две проверки по одному ТЗ</p></div>
+ ${button(ico('clock')+' Сравнить версии',"location.hash='compare/1/2'",'primary')}</div>
+ <div class="delta row between"><h2>Покрытие ТЗ　${first.score}% → ${second.score}%</h2><b>+${second.score-first.score} п. п.　 Исправлено требований · ${count}</b></div>
+ <div class="grid">${items.map(v=>`<article class="card">
+ <div class="row between"><h2>Версия ${v.id} · ${v.id===1?'До правок':'После правок'}</h2><strong>${v.score}%</strong></div>
+ <p>Макетов · ${v.images.length}　 Требований с замечаниями · ${v.rows.filter(r=>r.status).length}</p>
+ <div class="film">${v.images.map((image,i)=>`<button onclick="previewDemo(${v.id},${i})" aria-label="Увеличить экран ${i+1}"><img src="${image}" alt="Экран ${i+1}"></button>`).join('')}</div>
+ <div class="row">${button(ico('file')+' Результаты анализа',"location.hash='r"+v.id+"'",'primary')}${button(ico('map')+' Карта сценариев',"location.hash='map/"+v.id+"'")}</div>
+ </article>`).join('')}</div>
+ <details class="card"><summary>Посмотреть исходные требования · ${first.rows.length}</summary>${first.rows.map(r=>'<p><b>FR-'+String(r.id).padStart(2,'0')+'</b>　'+esc(r.quote)+'</p>').join('')}</details>
+ <p>Показаны сохранённые результаты анализа Codex. Клик по макету откроет его в полном размере.</p>
+ <dialog id="demoZoom" onclick="this.close()"><img alt="Макет банковского приложения"></dialog></section>`
+}
+function previewDemo(id,i){
+ const dialog=$('demoZoom')
+ dialog.querySelector('img').src=items.find(v=>v.id===id).images[i]
+ dialog.showModal()
+}
+if(demoMode){
+ document.title='EdgeCase · Демо «Линия»'
+ nav.innerHTML='<div class="brand"><span class="logo"></span>EdgeCase</div>'+button(ico('grid')+' Обзор демо',"location.hash='overview'")+button('Сравнить версии',"location.hash='compare/1/2'")+button('Выйти из демо',"location.href='/'",'primary')
+}
+async function request(path,obj){
+ if(demoMode)return demoRequest(path)
+ const r=await fetch('/'+path,obj?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}:{})
+ const result=await r.json();if(!r.ok)throw Error(result.error||'Ошибка сервера');return result
+}
+function form(){
+ main.innerHTML=`<section><h1>Новая проверка</h1><p>Загрузите ТЗ и макеты одного сценария. Для сравнения версий используйте одно название проекта.</p>
+ <form id="form"><fieldset id="fields" style="border:none;padding:0;margin:20px 0;min-width:0">
+ <label>Название проекта<input required maxlength="100" id="title" placeholder="Например, переводы через СБП"></label>
+ <div class="grid"><div class="card"><h2>01　Требования</h2>
+ <label class="drop">${ico('up',26)}<b id="docname">Выбрать документ</b><small>TXT или PDF до 6 МБ</small><input type="file" id="doc" accept=".txt,.pdf" hidden></label>
+ <textarea id="text" maxlength="30000" placeholder="Или вставьте текст ТЗ до 30 000 символов"></textarea></div>
+ <div class="card"><h2>02　Дизайн-макеты</h2><label class="drop">${ico('up',26)}<b>Выбрать макеты</b><small>До 10 PNG или JPG, суммарно до 10 МБ</small><input type="file" id="imgs" multiple accept="image/png,image/jpeg" hidden></label><div id="thumbs" class="row" style="flex-wrap:wrap"></div></div></div>
+ <div class="card"><div class="row between"><h3>Модель для проверки</h3><select id="engine"><option value="cli">Codex CLI · текст и макеты</option><option value="api">OpenAI API · включая PDF</option></select></div>
+ <input id="key" type="password" autocomplete="off" placeholder="Ключ OpenAI API для одной проверки" hidden>
+ <p id="privacy"></p><p>Используйте только обезличенные данные. Отчёт и макеты сохраняются локально на этом компьютере.</p></div><br>
+ <button class="primary">${ico('star')} Отправить на анализ</button></fieldset><div role="status" id="msg"></div></form></section>`
+ $('engine').onchange=()=>{let api=$('engine').value==='api';$('key').hidden=!api||apiKey;$('privacy').textContent=api?'ТЗ и макеты будут отправлены в OpenAI API. Возможны расходы по тарифу API.':'ТЗ и макеты будут отправлены в OpenAI через установленный Codex. Нужен вход в CLI. Используйте только доверенные файлы.'}
+ $('engine').onchange()
+ $('doc').onchange=()=>{const f=$('doc').files[0];$('docname').textContent=f?.name||'Выбрать документ';if(f){$('text').value='';if(/\.pdf$/i.test(f.name)){$('engine').value='api';$('engine').onchange()}}}
+ $('text').oninput=()=>{$('doc').value='';$('docname').textContent='Выбрать документ'}
+ $('imgs').onchange=()=>{$('thumbs').replaceChildren();for(const f of [...$('imgs').files].slice(0,10)){const img=new Image();img.width=68;img.height=95;img.style.objectFit='contain';img.alt=f.name;img.title=f.name;img.onload=()=>URL.revokeObjectURL(img.src);img.src=URL.createObjectURL(f);$('thumbs').append(img)}}
+ $('form').onsubmit=submit
+}
+const read=f=>new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(Error('Не удалось прочитать файл'));r.readAsDataURL(f)})
+async function submit(e){
+ e.preventDefault();if(busy)return
+ const files=[...$('imgs').files],doc=$('doc').files[0],engine=$('engine').value
+ let id
+ try{
+ if(!files.length||files.length>10||files.reduce((n,f)=>n+f.size,0)>10000000)throw Error('Выберите 1–10 макетов общим размером до 10 МБ.')
+ if(doc?.size>6000000)throw Error('Документ больше 6 МБ.')
+ busy=true;$('fields').disabled=true;nav.inert=true
+ $('msg').textContent='Идёт анализ ТЗ, макетов и построение карты сценариев. Это может занять несколько минут. Не закрывайте страницу.'
+ const pdf=doc&&/\.pdf$/i.test(doc.name)?await read(doc):null
+ const text=doc&&!pdf?await doc.text():$('text').value
+ const images=await Promise.all(files.map(read))
+ ;({id}=await request('analyze',{title:$('title').value,engine,key:engine==='api'?$('key').value:'',pdf,text,images}))
+ }catch(err){$('msg').textContent=err.message}
+ finally{busy=false;nav.inert=false;$('fields').disabled=false;$('key').value=''}
+ if(id)location.hash='r'+id
+}
+function layoutFlow(nodes,edges){
+ const forward=edges.filter(e=>!/^назад|^вернуться|^возврат/i.test(e.label))
+ const levels=new Map(),queue=[]
+ function start(id){levels.set(id,0);queue.push(id)}
+ for(const n of nodes)if(!forward.some(e=>e.to===n.id))start(n.id)
+ while(levels.size<nodes.length||queue.length){
+ if(!queue.length)start(nodes.find(n=>!levels.has(n.id)).id)
+ const id=queue.shift()
+ for(const e of forward)if(e.from===id&&!levels.has(e.to)){levels.set(e.to,levels.get(id)+1);queue.push(e.to)}
+ }
+ const cols=[]
+ for(const n of nodes)(cols[levels.get(n.id)]??=[]).push(n)
+ const rows=Math.max(...cols.map(c=>c.length))
+ const pos={}
+ cols.forEach((c,j)=>c.forEach((n,i)=>pos[n.id]={x:28+j*227,y:22+((rows-c.length)/2+i)*288}))
+ return {pos,width:cols.length*227+1,height:rows*288+22}
+}
+let graphZoom=1
+async function generateMap(id){
+ const b=$('makeMap');b.disabled=true;b.textContent='Строим карту…'
+ try{const flow=await request('map/'+id,{key:$('flowKey')?.value});if(location.hash==='#map/'+id){data.flow=flow;mapPage(id)}}
+ catch(e){if($('makeMap')===b){b.disabled=false;b.textContent='Повторить';$('mapError').textContent=e.message}}
+}
+function mapPage(id){
+ const head=`<section class="mapPage"><div class="row between"><h1>Карта сценариев</h1><div class="row"><select aria-label="Версия карты" onchange="location.hash='map/'+this.value">${items.filter(t=>t.title===data.title).map(t=>'<option value="'+t.id+'" '+(t.id===id?'selected':'')+'>№ '+t.id+' · '+t.score+'%</option>').join('')}</select><a href="#r${id}">К требованиям →</a></div></div><p>${esc(data.title)} · Проверка № ${id} · Покрытие ТЗ ${data.score}%</p>`
+ if(!data.flow){
+ main.innerHTML=head+`<div class="card" style="margin-top:22px"><h2>Карта ещё не построена</h2><p>Для построения отправим макеты и цитаты ТЗ через ${data.engine==='cli'?'Codex CLI':'OpenAI API'}. Сама проверка не изменится.</p>${data.engine==='api'&&!apiKey?'<input id="flowKey" type="password" placeholder="Ключ OpenAI API" autocomplete="off">':''}<br><button class="primary" id="makeMap" onclick="generateMap(${id})">Построить карту</button><p id="mapError" role="status"></p></div></section>`
+ return
+ }
+ const {nodes,edges}=data.flow,{pos,width,height}=layoutFlow(nodes,edges)
+ const paths=edges.map(e=>{
+ const a=pos[e.from],b=pos[e.to]
+ if(b.x<=a.x)return ''
+ const x=a.x+172,y=a.y+133,z=b.x-5,w=b.y+133
+ return '<path d="M'+x+' '+y+' C'+(x+32)+' '+y+' '+(z-32)+' '+w+' '+z+' '+w+'" stroke="'+(e.quote?'#bf511f':'#777168')+'" '+(e.quote?'':'stroke-dasharray="5 4"')+' marker-end="url(#arr)"><title>'+esc(e.label)+'</title></path>'
+ }).join('')
+ main.innerHTML=head+`<div class="row between mapbar"><div class="row"><b>${nodes.length} этапов</b><span>━━ Цитата ТЗ</span><span>┄┄ Гипотеза AI</span></div><div class="row"><button onclick="scaleGraph(-.15)" aria-label="Уменьшить">−</button><button onclick="scaleGraph(0)" id="fit">Вписать</button><button onclick="scaleGraph(.15)" aria-label="Увеличить">+</button></div></div>
+ <div class="canvas" id="canvas"><div id="plot" style="position:relative;width:${width}px;height:${height}px;margin:auto">
+ <svg width="${width}" height="${height}" style="position:absolute;inset:0" fill="none" stroke-width="2"><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#6c6158"/></marker></defs>${paths}</svg>
+ ${nodes.map((n,i)=>{
+ const rows=data.rows.filter(r=>n.requirements.includes(r.id)),s=rows.length?Math.max(...rows.map(r=>r.status)):3
+ return `<button id="node${i}" class="node ${n.screen?'':'absent'}" style="left:${pos[n.id].x}px;top:${pos[n.id].y}px" onclick="inspectNode(${i},true)">
+ ${n.screen?'<img loading="lazy" src="'+data.images[n.screen-1]+'" alt="Экран '+n.screen+'">':'<div class="missingPhone">+<small>Нет макета</small></div>'}
+ <b title="${esc(n.name)}">${esc(n.name)}</b><span class="pill s${s}">${labels[s]||'Вне ТЗ'}</span></button>`
+ }).join('')}</div></div>
+ <p>Выберите этап для разбора. Обратные и боковые переходы перечислены в карточке этапа. Связи по статичным макетам требуют проверки.</p>
+ <div class="card inspect" id="inspect"></div><dialog id="zoom" onclick="this.close()"><img style="max-width:85vw" alt="Нажмите, чтобы закрыть"></dialog></section>`
+ scaleGraph(0);inspectNode(Math.max(0,nodes.findIndex(n=>edges.filter(e=>e.from===n.id&&pos[e.to].x>pos[n.id].x).length>1)))
+}
+function scaleGraph(by){
+ const plot=$('plot')
+ graphZoom=by?Math.min(1.7,Math.max(.35,graphZoom+by)):Math.min(1,Math.max(.72,($('canvas').clientWidth-4)/parseFloat(plot.style.width)))
+ plot.style.zoom=graphZoom;$('fit').textContent=Math.round(graphZoom*100)+'% · Вписать'
+}
+function inspectNode(i,focus=false){
+ const {nodes,edges}=data.flow,n=nodes[i]
+ document.querySelectorAll('.node').forEach((el,k)=>el.classList.toggle('chosen',k===i))
+ const outgoing=edges.filter(e=>e.from===n.id)
+ $('inspect').innerHTML=`<div class="row between"><h2>${esc(n.name)}</h2>${n.screen?button('Увеличить экран '+n.screen,'zoom('+n.screen+')'):''}</div><div class="grid"><div><h3>Требования</h3>${data.rows.filter(r=>n.requirements.includes(r.id)).map(r=>'<p><a href="#r'+location.hash.split('/')[1]+'/'+r.id+'">'+shortTitle(r)+' ↗</a></p><p>'+esc(r.quote)+'</p>'+r.missing.map(t=>'<p class="lack">× '+esc(t)+'</p>').join('')).join('')||'<p>Нет привязанных требований.</p>'}</div>
+ <div><h3>Куда ведёт этот этап</h3>${outgoing.map(e=>{const j=nodes.findIndex(t=>t.id===e.to);return '<p>'+esc(e.label)+' → '+button(esc(nodes[j].name),'inspectNode('+j+',true)','link')+'</p><small>'+(e.quote?'ТЗ · '+esc(e.quote):'Гипотеза AI')+'</small>'}).join('')||'<p>Дальнейшие переходы не указаны.</p>'}</div></div>`
+ if(focus){$('node'+i).scrollIntoView({block:'nearest',inline:'center'});$('inspect').scrollIntoView({block:'nearest'})}
+}
+function compareRows(oldRows,newRows){
+ const key=r=>r.quote.toLowerCase().replace(/\s+/g,' ').trim()
+ const count=(arr,k)=>arr.filter(r=>key(r)===k).length
+ const pairs=[],used=new Set()
+ for(const b of newRows){
+ const k=key(b),a=count(newRows,k)===1&&count(oldRows,k)===1?oldRows.find(r=>key(r)===k):null
+ if(a)used.add(a)
+ const kind=!a?'unmatched':a.status>b.status?(b.status===0?'fixed':'better'):a.status<b.status?'worse':b.status?'open':'same'
+ pairs.push({a,b,kind})
+ }
+ for(const a of oldRows)if(!used.has(a))pairs.push({a,b:null,kind:'unmatched'})
+ return pairs
+}
+function compareLink(id){
+ const list=items.filter(x=>x.title===items.find(i=>i.id===id)?.title)
+ const pos=list.findIndex(i=>i.id===id)
+ if(list.length<2||pos<0)return ''
+ const other=(list[pos+1]||list[pos-1]).id
+ return '#compare/'+Math.min(id,other)+'/'+Math.max(id,other)
+}
+function comparisonButton(id,cls=''){
+ const href=compareLink(id)
+ return href?button(ico('clock')+' Сравнение версий',"location.hash='"+href+"'",cls):''
+}
+async function comparison(hash){
+ const [,left,right]=hash.split('/'),x=items.find(i=>i.id===+left),y=items.find(i=>i.id===+right)
+ if(!x||!y||x.title!==y.title||x.id>=y.id)throw Error('Выберите две разные проверки одного проекта в «Моих проектах».')
+ main.innerHTML='<section>Загружаем две проверки…</section>'
+ const [a,b]=await Promise.all([request('report/'+left),request('report/'+right)])
+ if(location.hash!==hash)return
+ const pairs=compareRows(a.rows,b.rows),delta=b.score-a.score
+ const versions=items.filter(i=>i.title===x.title)
+ const tags={fixed:['Исправлено',0],better:['Улучшено',1],worse:['Ухудшение',2],open:['Осталось',1],same:['Без изменений',3],unmatched:['Без пары',1]}
+ const n=k=>pairs.filter(p=>p.kind===k).length
+ const statusTag=r=>r?'<span class="pill s'+r.status+'">'+labels[r.status]+'</span>':'—'
+ const side=(item,d,old)=>`<div class="card side">
+ <div class="row between"><b>${old?'Было':'Стало'}</b><select aria-label="${old?'Ранняя':'Поздняя'} проверка" onchange="location.hash='#compare/'+Math.min(this.value,${old?right:left})+'/'+Math.max(this.value,${old?right:left})">
+ ${versions.map(v=>'<option value="'+v.id+'" '+(v.id===item.id?'selected':'')+(v.id===(old?y:x).id?' disabled':'')+'>№ '+v.id+' · '+new Date(v.stamp).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})+'</option>').join('')}</select></div>
+ <div class="row between"><strong>${d.score}%</strong><span>Покрыто ${d.rows.filter(r=>!r.status).length} из ${d.rows.length}</span></div>
+ <div class="track"><div style="width:${d.score}%"></div></div><div class="row between"><small>Макетов · ${d.images.length}</small><a href="#r${item.id}">Открыть отчёт ↗</a></div></div>`
+ const evidence=(r,d,label)=>`<div><b>${label}</b> ${statusTag(r)}
+ ${!r?'<p>Нет точного совпадения цитаты.</p>':`<div class="proof">${r.screen?'<img loading="lazy" src="'+d.images[r.screen-1]+'" alt="Экран '+r.screen+'" onclick="document.querySelector(\'#full img\').src=this.src;document.querySelector(\'#full\').showModal()">':'<small>Нет экрана</small>'}
+ <div>${r.found.map(s=>'<p>✓ '+esc(s)+'</p>').join('')}${r.missing.map(s=>'<p class="lack">× '+esc(s)+'</p>').join('')}</div></div>`}</div>`
+ const row=({a:old,b:next,kind})=>{
+ const r=next||old,issues=(kind==='fixed'?old:next||old).missing
+ return `<details class="change"><summary><div><h3>${shortTitle(r)}</h3>
+ ${issues.length?'<p>'+(kind==='fixed'?'Не хватало · ':'')+issues.map(esc).join(' · ')+'</p>':''}</div>
+ <div class="row">${statusTag(old)} → ${statusTag(next)}</div><span class="pill s${tags[kind][1]}">${tags[kind][0]}</span><b class="arrow">⌄</b></summary>
+ <div class="quote">${esc(r.quote)}</div><div class="grid">${evidence(old,a,'Было')}${evidence(next,b,'Стало')}</div></details>`
+ }
+ main.innerHTML=`<section class="comparison"><div class="row between"><h1>Сравнение версий</h1><a href="#r${right}">К последней из двух проверок →</a></div><p>${esc(x.title)}</p>
+ <div class="grid">${side(x,a,true)}${side(y,b,false)}</div>
+ <div class="delta row between"><h2>Покрытие ТЗ　${a.score}% → ${b.score}%　${delta>0?'+':''}${delta} п. п.</h2><b>Исправлено требований · ${n('fixed')}　 Осталось с замечаниями · ${b.rows.filter(r=>r.status).length}</b></div>
+ ${n('unmatched')?'<p class="lack">Не все цитаты совпали. Проценты рассчитаны по каждому отчёту отдельно. Строки без пары не считаются исправлениями.</p>':''}
+ <p>Сопоставление по цитатам ТЗ. Раскройте строку, чтобы сравнить экраны и выводы модели.</p><br>
+ <div class="card list">${Object.keys(tags).map(k=>pairs.filter(p=>p.kind===k).map(row).join('')).join('')}</div>
+ <dialog id="full" onclick="this.close()"><img style="max-width:85vw" alt="Нажмите, чтобы закрыть"></dialog></section>`
+}
+function historyView(){
+ main.innerHTML='<section><h1>Мои проекты</h1><br><div class="card list">'+(items.map(i=>`<div class="row between"><a href="#r${i.id}"><h2>${esc(i.title)}</h2><small>№ ${i.id} · ${new Date(i.stamp).toLocaleString('ru')}</small></a><h2>${i.score}%</h2>${comparisonButton(i.id)}${button('Удалить','removeReport('+i.id+')')}</div>`).join('')||'<div>Пока нет проверок. <a href="#new">Загрузить первый проект</a></div>')+'</div></section>'
+}
+async function removeReport(id){if(confirm('Удалить отчёт и сохранённые макеты?')){await request('delete/'+id,{});route()}}
+function show(i){selected=i;review();if(innerWidth<760)document.querySelector('.stage').scrollIntoView()}
+function shortTitle(x){return esc(x.title.replace(/^FR-0*(\d+)[.:]?\s*/i,(m,n)=>Number(n)===x.id?'':m))}
+function review(){
+ const {title,images,rows,score,ideas}=data,r=rows[selected],screen=r.screen||1
+ main.innerHTML=`<section><div class="row between"><div><h1>${esc(title)}</h1><p>Требований · ${rows.length}　 Макетов · ${images.length}　 ${data.engine==='cli'?'Codex':'OpenAI API'}</p></div>
+ <div class="score"><strong>${score}%</strong><div title="Покрыто — 1 балл, частично — 0,5, не найдено — 0">Покрытие ТЗ<div class="scale">${rows.slice(0,10).map(x=>'<i class="'+['yes','some',''][x.status]+'"></i>').join('')}</div></div></div>
+ <select aria-label="Версия" onchange="location.hash=this.value">${items.filter(x=>x.title===title).map(x=>'<option value="r'+x.id+'" '+(location.hash.split('/')[0]==='#r'+x.id?'selected':'')+'>№ '+x.id+' · '+x.score+'%</option>').join('')}</select>
+ ${button(ico('down')+' Скачать отчёт','downloadReport()','primary')}</div>
+ <div class="tabs">${button('Требования','review()','active')}${button(ico("map")+" Карта сценариев","location.hash='#map/"+parseInt(location.hash.slice(2))+"'")}${button('Все макеты',"document.getElementById('gallery').scrollIntoView()")}${button('AI-идеи',"document.getElementById('ideas').scrollIntoView()")}${comparisonButton(parseInt(location.hash.slice(2)))}</div>
+ <div class="board"><div class="card list"><div class="row between"><h3>Требования</h3><select aria-label="Статус" onchange="filter=+this.value;selected=rowsIndex();review()">${['Все статусы',...labels].map((s,i)=>'<option value="'+(i-1)+'" '+(filter===i-1?'selected':'')+' '+(i&&!rows.some(x=>x.status===i-1)?'disabled':'')+'>'+s+'</option>').join('')}</select></div>
+ ${rows.map((x,i)=>filter<0||x.status===filter?button('<span class="code">FR-'+String(x.id).padStart(2,'0')+'</span>'+shortTitle(x)+'<span class="pill s'+x.status+'">'+labels[x.status]+'</span>','show('+i+')','entry '+(i===selected?'selected':'')):'').join('')}</div>
+ <div class="stage"><div class="tag">${r.screen?'Экран '+screen:'Нет привязки к экрану'}</div>${r.screen?'<img alt="Макет" onclick="zoom('+screen+')" style="max-width:100%;max-height:540px;cursor:zoom-in" src="'+images[screen-1]+'">':'Подходящий макет не найден'}<small>Проверяем макет, без теста взаимодействий</small></div>
+ <div class="card detail"><div class="row">FR-${String(r.id).padStart(2,"0")}<span class="pill s${r.status}">${labels[r.status]}</span></div><h2>${shortTitle(r)}</h2><div class="quote">${esc(r.quote)}</div>
+ <div class="checks">${[r.found,r.missing].map((a,j)=>a.map(t=>'<div><span style="color:'+(j?'#bd3314':'green')+'">'+ico(j?'no':'ok')+'</span>'+esc(t)+'</div>').join('')).join('')}</div><div class="hint"><b>Вывод AI</b><br>${esc(r.advice)}</div></div></div>
+ <br><div id="gallery" class="card"><h2>Все макеты</h2><div class="row" style="flex-wrap:wrap">${images.map((x,i)=>'<button onclick="zoom('+(i+1)+')">'+(i+1)+'<img style="max-width:110px;max-height:140px" src="'+x+'"></button>').join('')}</div></div>
+ <br><div id="ideas" class="card"><h2>AI-идеи вне ТЗ</h2>${ideas.map(t=>'<p>'+esc(t)+'</p>').join('')||'Нет предложений'}</div>
+ <dialog id="zoom" onclick="this.close()"><img style="max-width:85vw" alt="Нажмите, чтобы закрыть"></dialog></section>`
+}
+function zoom(n){$('zoom').querySelector('img').src=data.images[n-1];$('zoom').showModal()}
+function rowsIndex(){return data.rows.findIndex(x=>filter<0||x.status===filter)}
+function downloadReport(){
+ let a=document.createElement('a');a.download='EdgeCase.txt';a.href=URL.createObjectURL(new Blob([data.title+' · '+data.score+'%\n'+data.rows.map(r=>['FR-'+r.id,r.title,labels[r.status],r.quote,'Экран '+(r.screen||'—'),...r.found.map(x=>'✓ '+x),...r.missing.map(x=>'× '+x),r.advice].join('\n')).join('\n\n')+'\n\nИдеи вне ТЗ\n'+data.ideas.join('\n')]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+async function route(){
+ if(busy)return
+ try{
+ const list=await request('list');items=list.items;apiKey=list.api
+ if(demoMode&&!['','#overview','#r1','#r2','#compare/1/2','#map/1','#map/2'].includes(location.hash)&&!/^#r[12]\/\d+$/.test(location.hash)){location.hash='overview';return}
+ const hash=location.hash
+ if(/^#map[/][0-9]+$/.test(hash)){const id=Number(hash.split('/')[1]);data=await request('report/'+id);if(location.hash===hash)mapPage(id)}
+ else if(/^#r[0-9]+[/][0-9]+$/.test(hash)){const [id,r]=hash.slice(2).split('/');data=await request('report/'+id);filter=-1;selected=Math.max(0,data.rows.findIndex(t=>t.id===Number(r)));review()}
+ else if(/^#r[0-9]+$/.test(hash)){data=await request('report/'+hash.slice(2));selected=Math.max(0,data.rows.findIndex(x=>x.status!==0));filter=-1;review()}
+ else if(/^#compare[/][0-9]+[/][0-9]+$/.test(hash))await comparison(hash)
+ else if(demoMode)demoHome()
+ else if(hash==='#projects')historyView()
+ else form()
+ scrollTo(0,0)
+ }catch(e){main.textContent=e.message}
+}
+onhashchange=route;route()
+</script><style>section{overflow-wrap:anywhere}a{color:#a5380d}fieldset:disabled{opacity:.6}#msg{padding:16px;background:#ffe8d6;border-radius:12px}#msg:empty{display:none}.stage small{color:#543d32}.board{align-items:start}.board .list{max-height:750px;overflow:auto}.entry .code{flex-shrink:0}.scale{flex-wrap:wrap;max-width:170px}dialog{border:none;border-radius:18px;cursor:zoom-out}dialog::backdrop{background:#12121299}.comparison .side strong{font:600 44px 'Segoe UI';letter-spacing:-2px}.side .track{height:9px;background:#eeeae5;border-radius:8px;margin:6px 0 15px}.track div{height:100%;background:#ff7541;border-radius:inherit}.side+.side .track div{background:#218664}.delta{background:linear-gradient(115deg,#ffdabb,#ffecda);border-radius:16px;padding:20px;margin-bottom:16px}.change{border-bottom:1px solid #ece8e2;padding:0 20px}.change summary{display:grid;grid-template-columns:1fr 285px 140px 20px;align-items:center;gap:14px;cursor:pointer;padding:18px 0}.change summary:hover h3{color:#ab3e11}.change .pill{margin:0;justify-self:end}.change p{font-size:13px;margin:4px 0 0}.change[open] .arrow{transform:rotate(180deg)}.proof{display:flex;align-items:center;gap:16px;margin-top:14px}.proof img{width:135px;max-height:300px;object-fit:contain;cursor:zoom-in}.lack{color:#ac3514}.change .s3{background:#eeeae5;color:#605950}@media(max-width:990px){.change summary{grid-template-columns:1fr auto}.change summary>div:first-child{grid-column:1/-1}.change .arrow{display:none}.proof,.change .row{flex-wrap:wrap}.comparison .grid{grid-template-columns:1fr}}@media(max-width:520px){.change summary{display:flex;align-items:start;flex-direction:column}}.mapbar{margin:18px 0 12px}.mapbar .row{flex-wrap:wrap;font-size:13px}.mapbar button{padding:7px 13px}.canvas{border:1px solid #e6ddd3;border-radius:22px;background:radial-gradient(#d9cdbf 0.8px,transparent 1px) 0 0/16px 16px,#fff6ed;overflow:auto;max-height:70vh}.node{position:absolute;width:172px;height:266px;padding:12px;flex-direction:column;border-radius:18px;box-shadow:0 6px 12px #422b1710}.node b{font-size:14px;line-height:17px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.node img,.missingPhone{height:162px;max-width:146px;object-fit:contain;border-radius:9px}.node .pill{margin:0}.absent{background:#fffafa;border:2px dashed #e08b92}.missingPhone{width:88px;border:1px dashed #e08b92;display:grid;align-content:center;color:#c54452;font-size:26px}.chosen{outline:3px solid #ff793d;outline-offset:1px}.inspect{margin-top:16px}.inspect .grid{margin:12px 0 0}.inspect .link{white-space:normal;text-align:left}.mapPage .row{flex-wrap:wrap}.demoHome .delta{margin:26px 0 0}.demoHome article strong{font:600 36px 'Segoe UI';letter-spacing:-1px}.demoHome article:last-child strong{color:#147651}.demoHome .row{flex-wrap:wrap}.film{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(130deg,#ffead9,#ffdcc0);border-radius:16px;margin:20px 0;padding:16px;height:246px;overflow:auto}.film button{border:0;background:transparent;padding:0;min-width:0;border-radius:8px;cursor:zoom-in}.film img{width:100%;max-height:208px;object-fit:contain;transition:transform .2s}.film button:hover img{transform:translateY(-5px)}.demoHome summary{font-weight:600;cursor:pointer}.demoHome dialog img{display:block;max-height:85vh;max-width:80vw}@media(max-width:1050px){.demoHome .grid{grid-template-columns:1fr}}@media(max-width:600px){.film{justify-content:start}.film button{min-width:86px}}</style></html>
+
+

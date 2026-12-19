@@ -1,0 +1,5 @@
+Tesseract.js 6.0.1, tesseract.js-core 6.0.0, @tesseract.js-data/rus and eng 1.0.0 (4.0.0_best_int), PDF.js (pdfjs-dist 5.4.624). Distributed under Apache-2.0, see LICENSE.txt.
+https://github.com/naptha/tesseract.js
+https://github.com/naptha/tesseract.js-core
+https://github.com/tesseract-ocr/tessdata_fast
+https://github.com/mozilla/pdf.js

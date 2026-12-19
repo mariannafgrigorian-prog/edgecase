@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f9;font:16px 'Segoe UI';color:#142239}main{width:412px;height:840px;display:inline-flex;vertical-align:top;flex-direction:column;padding:17px 24px 12px;background:linear-gradient(150deg,#d9e7ff,transparent 38%),#f4f6fb}header,section{display:flex;justify-content:space-between;align-items:center}header{font-weight:600;font-size:14px}nav{margin:32px 0 42px;font-weight:650}nav b{float:right;color:#3656d3;letter-spacing:2px}h1{font-size:32px;letter-spacing:-1px;margin:0 0 20px}article{background:white;border-radius:22px;margin:7px 0;padding:20px}small{color:#576683;font-size:14px}h2{font-size:22px;margin:6px 0}section{padding:15px 0;border-bottom:1px solid #edf0f7}footer{margin-top:auto;background:#284de0;color:white;border-radius:18px;text-align:center;padding:18px;font-weight:600}main:after{content:'';margin:26px auto 0;width:125px;height:5px;border-radius:6px;background:#142239}i{display:grid;place-items:center;width:78px;height:78px;margin:20px auto;background:#ccefe2;color:#127455;border-radius:50%;font:40px Arial}strong{font-size:42px;letter-spacing:-1px;display:block;margin:22px 0}aside{font-size:16px;color:#294cce;background:#e2eaff;border-radius:15px;padding:15px;text-align:center;font-weight:600}center{margin:20px 0}body.all{display:flex;gap:14px;background:#20212c}
+</style><body><script>
+const person='<article><small>Получатель</small><h2>Алина К.</h2>Банк Север</article>',card='<article><small>Карта списания</small><h2>Линия · •• 2846</h2></article>'
+let pages=[
+['Получатель','<article><small>Номер телефона</small><h2>+7 000 000-00-00</h2></article><aside>Выбрать контакт</aside>','Продолжить'],
+['Банк получателя','<article><small>Кому</small><h2>Алина К.</h2></article><article><section><b>Банк Север</b> ◉</section><section>Банк Маяк ○</section><section>Банк Берег ○</section></article>','Продолжить'],
+['Сумма перевода',person+'<center><strong>5 000 ₽</strong></center>'+card,'Продолжить'],
+['Подтверждение',person+card+'<article><section>Сумма перевода <b>5 000 ₽</b></section></article>','Перевести'],
+['','<center><i>✓</i><h1>Перевод выполнен</h1><strong>5 000 ₽</strong></center>'+person,'Готово']]
+let n=+location.hash.slice(1);if(!n)document.body.className='all'
+pages.forEach(([h,t,b],j)=>{if(!n||n===j+1)document.body.insertAdjacentHTML('beforeend','<main><header>9:41 <span>LTE　▰</span></header><nav>‹　 СБП <b>ЛИНИЯ</b></nav><h1>'+h+'</h1>'+t+'<footer>'+b+'</footer></main>')})
+</script>
