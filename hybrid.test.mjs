@@ -116,3 +116,41 @@ test('Кнопка демо открывает только публичный �
  assert.equal(url,'https://mariannafgrigorian-prog.github.io/edgecase/')
  assert.ok(read('hybrid-ui.js').includes("el('webDemo').onclick=()=>send({kind:'webDemo'})"))
 })
+
+test('Абзац заказчика → 9 требований, 2 пропуска, комиссия 0% и 2%',()=>{
+ const list=context.splitRequirements('На экране подтверждения перевода необходимо отобразить имя получателя, банк получателя и карту списания. В блоке операции нужно показать сумму перевода, комиссию, итог к списанию и доступный остаток. Добавьте кнопки «Перевести» и «Изменить данные».')
+ assert.deepEqual(Array.from(list).sort(),bankRows.map(r=>r.phrase).sort())
+ const rows=context.compareFrames(list.map(phrase=>({phrase,matches:[]})),[{},{}],bankLayers,new Map())
+ assert.equal(context.reportCounts(rows,false).confirmed,7)
+ assert.equal(context.reportCounts(rows,true).changed,1)
+ assert.equal(context.reportCounts(rows,true).remaining,2)
+})
+test('Разбор текста сохраняет кавычки, суммы и условия',()=>{
+ const list=context.splitRequirements('Техническое задание\n1. Покажите комиссию 0,5% и кнопку «Сохранить и продолжить».\n2. Если нет сети, показать ошибку.\n3. Комиссия 0,5%')
+ assert.deepEqual(Array.from(list),['Комиссия 0,5%','Кнопка «Сохранить и продолжить»','Если нет сети, показать ошибку'])
+ assert.ok(context.intent(list[2]).manual)
+ assert.equal(context.splitRequirements('На экране необходимо не показывать цену и комиссию.').length,1)
+ const fr=context.splitRequirements(read('sample/requirements.txt'))
+ assert.ok(fr.includes('Имя получателя')&&fr.includes('Кнопка «Скачать чек»'))
+})
+test('Большое ТЗ, лимиты и реальный обработчик плагина',async()=>{
+ const source=Array.from({length:100},(_,i)=>'Кнопка «Пункт '+i+'»').join('\n').padEnd(30000,' ')
+ const list=context.splitRequirements(source)
+ assert.equal(list.length,100)
+ assert.equal(context.validateSpec(source,list),'')
+ assert.ok(context.validateSpec(source+'x',list))
+ assert.ok(context.validateSpec('текст',[...list,'ещё']))
+ let msg
+ const frame={name:'Тест',width:390,height:844,type:'FRAME',findAllWithCriteria:()=>[],exportAsync:async()=>new Uint8Array()}
+ const figma={showUI(){},on(){},currentPage:{selection:[frame]},base64Encode:()=>'',ui:{postMessage:m=>msg=m}}
+ vm.runInNewContext(read('EdgeCase-Hybrid/code.js'),{figma,__html__:''})
+ await figma.ui.onmessage({kind:'check',text:list.join('\n')})
+ assert.equal(msg.rows.length,100)
+ await figma.ui.onmessage({kind:'check',text:list.join('\n')+'\n101'})
+ assert.equal(msg.kind,'error')
+})
+
+test('Свободный текст вне банковских сценариев',()=>{
+ const list=context.splitRequirements('На главной странице должны отображаться название мероприятия, дата и время проведения. На экране авторизации должны быть поля «Телефон» и «Пароль», а также кнопка «Войти».')
+ assert.deepEqual(Array.from(list),['Название мероприятия','Дата','Время проведения','Поле «Телефон»','Поле «Пароль»','Кнопка «Войти»'])
+})

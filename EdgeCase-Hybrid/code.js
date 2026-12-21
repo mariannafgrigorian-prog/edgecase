@@ -18,7 +18,7 @@ figma.ui.onmessage=m=>{
  if(m.kind!=='check')return
  const frames=selected().sort((a,b)=>b.width-a.width)
  const phrases=m.text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)
- if(!frames.length||frames.length>10||phrases.length>30)return send({kind:'error',text:'Выберите 1–10 фреймов и введите до 30 строк.'})
+ if(!frames.length||frames.length>10||phrases.length>100)return send({kind:'error',text:'Выберите 1–10 фреймов и введите до 100 строк.'})
  try{
  const layers=frames.map(frame=>frame.findAllWithCriteria({types:['TEXT']}).filter(n=>{
   for(let p=n;p&&p.type!=='PAGE';p=p.parent)if(!p.visible||p.opacity===0)return false

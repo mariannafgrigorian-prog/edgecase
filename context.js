@@ -2,24 +2,85 @@ const tidy=s=>s.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim()
 function intent(phrase){
  const s=tidy(phrase)
  const literal=s.match(/[«“"]([^»”"]+)[»”"]/)
- const manual=/логотип|иконк|иллюстрац|фотограф|по нажатию|при нажатии|кликабель|переход на/.test(s)
+ const manual=phrase.length>240||/^(?:при |если |после |когда |в случае |минимум|запрещено|нельзя|по нажатию|возможность )|логотип|иконк|иллюстрац|фотограф|по нажатию|при нажатии|кликабель|переход на/.test(s)
  const negative=/(?:^| )(?:не |без |скрыть|запретить|отсутств)/.test(s)
  const query=s.replace(/^(?:на (?:экране|странице|афише|макете|плакате)[^,]{0,35}? )?(?:(?:необходимо|нужно|долж[а-я]+|быть|присутствовать|вид[а-я]+|покажите|добавьте|укажите|разместите|показать|показыва[а-я]+|указать|указан[а-я]*|отобра[а-я]+|разместить|добавить|предусмотреть|есть|размещен[а-я]*)\s+)+/,'').replace(/[.;]$/,'')
  return {s,manual:manual||negative,query:literal?literal[1]:query||s,literal:!!literal,button:/кнопк/.test(s)}
 }
+// Offline extraction. Protect quoted copy before splitting lists and sentences.
+const specLimit=30000, requirementLimit=100
 function splitRequirements(text){
- return text.split(/\r?\n|;\s*|[.!?]\s+(?=[А-ЯA-Z])/).flatMap(line=>{
- const s=line.replace(/^\s*(?:[-•*]|\d+[.)]|FR-\d+[.:]?)\s*/i,'').trim()
- if(intent(s).manual)return [s]
- const parts=s.split(/(?:,\s*|\s+и\s+)(?=(?:дат[ау]|день недели|время|адрес|стоимость|комисси[яю]|итог|сумм[ау]|поле|кнопк[ау]|номер телефона|имя получателя|доступный остаток)(?:\s|$|[,.]))/i)
- return parts
- }).map(s=>s.trim()).filter(Boolean)
+ const quoted=[]
+ const source=text.replace(/^([ \t]*FR[- ]?\d+)\.[ \t]*/gim,'$1: ').replace(/^([ \t]*\d+)\.[ \t]+(?=[А-Яа-яA-Za-z])/gm,'$1) ').replace(/\r\n?/g,'\n').replace(/[\uE000\uE001]/g,' ')
+ .replace(/«[^»\n]+»|"[^"\n]+"|“[^”\n]+”|„[^“\n]+“/g,s=>'\uE000'+(quoted.push(s)-1)+'\uE001')
+ const restore=s=>s.replace(/\uE000(\d+)\uE001/g,(_,i)=>quoted[i])
+ const out=[],seen=new Set()
+ const field=/^(?:минимум|не менее|кнопкой|имя|фамилию|фио|получател[ья]|банк|карт[ау]|сумм[ау]|комисси[яю]|итог[о]?|итогов[а-я]+|остаток|доступный|кнопк[ауи]|ссылк[ау]|пол[ея]|номер|дат[ау]|день|время|место|адрес|цен[ау]|стоимость|название|заголовок|подзаголовок|текст|описание|сообщение|логотип|иконк[ау]|фото|изображение|статус|список|чекбокс|переключатель|контакты|email|телефон|почт[ау]|пароль|способ|срок|лимит|баланс|валют[ау]|код|последние|добавить|показать|отобразить|указать|предусмотреть|возможность|необходимо|также|при|если|после|не|без)(?=$|[\s:])/i
+ const lead=/^(?:(?:также|здесь|обязательно|необходимо|нужно|следует|требуется|пользователь|интерфейс|система|приложение|долж(?:ен|на|но|ны)|быть|видеть|видны|виден|видна|видно|содержать|присутствовать|присутствуют|доступны|указаны|размещены|показаны|предусмотреть|вывести|выводятся|отображаться|отображать|отобразить|отображаются|отображается|показывать|показываются|показать|покажите|укажите|указать|добавьте|добавить|разместить|разместите|включать|следующие элементы|следующие данные)[\s:]+)+/i
+ function emit(s){
+ s=restore(s).trim()
+ if(!s)return
+ const key=tidy(s)
+ if(!seen.has(key)){seen.add(key);out.push(s)}
+ }
+ let inherited=''
+ const hasIds=/^\s*FR[- ]?\d+[.:]/im.test(source)
+ let preamble=hasIds
+ for(let line of source.split(/\n|;|[!?]\s+|(?<!\s[А-ЯA-Z])\.\s+|[•▪]/)){
+ if(/^\s*FR[- ]?\d+[.:]/i.test(line))preamble=false
+ if(preamble&&/^(?:банк |дизайн |при[её]мка |данные и тарифы|версия |проект )/i.test(line.trim()))continue
+ line=line.trim().replace(/^(?:[-–—*#]+\s*|\d+(?:\.\d+)*[.)]\s*|FR[- ]?\d+[.:]?\s*)/i,'').replace(/[.!?]+$/,'').trim()
+ if(!line)continue
+ if(/^(?:проект|версия документа|контекст|цель проекта|дата создания документа|автор документа|ответственный за проект)\s*:/i.test(line))continue
+ if(/^(?:техническое задание|тз|требования(?: к (?:экрану|макету|дизайну|интерфейсу))?|описание проекта|общие сведения|цель проекта|контекст|введение|состав экрана|обязательные элементы|версия документа)(?:$|:)/i.test(line)){
+ const pos=line.indexOf(':')
+ if(pos<0||!line.slice(pos+1).trim()){inherited='';continue}
+ line=line.slice(pos+1).trim()
+ }
+
+ if(/^(?:не показывать|запрещено|не отображать|скрыть|не допускается|при .+|если .+):$/i.test(line)){inherited=line;continue}
+ if(line.endsWith(':')){inherited='';continue}
+ if(inherited&&/^(?:на |в |необходимо|отобразить|показать|добавить|указать|при |если )/i.test(line))inherited=''
+ if(inherited){emit(inherited+' '+line);continue}
+ if(/^(?:при |если |после |когда |в случае |по нажатию |запрещено|нельзя|не |без |скрыть)/i.test(line)||/\sне\s+(?:долж|показы|отображ)/i.test(line)){emit(line);continue}
+ // Keep unknown clauses for review instead of silently discarding them.
+ line=line.replace(/^(?:на (?:главной странице|мобильном экране|экране|странице|афише|макете|плакате)|в (?:блоке|форме|разделе|карточке))\s*[^:]{0,90}?(?=(?:необходимо|нужно|следует|долж|показ|отобраз|отображ|размест|покаж|указ|предусмотр|вывод|добав|пользователь|:))/i,'').replace(/^:\s*/,'').replace(lead,'')
+ if(/^(?:цель|задача|проект|аудитория|контекст)\s*:/i.test(line))continue
+ if(/^(?:не |без |скрыть|запретить|при |если )/i.test(line)){emit(line);continue}
+ const parts=line.split(/(,\s*(?:а также\s+|и\s+)?|\s+(?:а также|и|плюс)\s+)/i)
+ let part=parts[0]
+ function flush(){
+ let p=part.trim().replace(lead,'').trim()
+ if(!p)return
+
+ if(/^возможность (?:изменения|изменить) данных$/i.test(p))p='Возможность изменить данные'
+ p=p.replace(/^цену(?=\s|$)/i,'Цена').replace(/^поля(?=\s+\uE000)/i,'Поле').replace(/^итоговую сумму к списанию/i,'Итог к списанию').replace(/^комиссию(?=\s|$)/i,'Комиссия').replace(/^карту списания/i,'Карта списания').replace(/^сумму перевода/i,'Сумма перевода').replace(/^дату(?=\s|$)/i,'Дата').replace(/^кноп(?:ку|ки|кой)(?=\s)/i,'Кнопка').replace(/^ссылку(?=\s)/i,'Ссылка')
+ emit(p.charAt(0).toUpperCase()+p.slice(1))
+ }
+ for(let i=1;i<parts.length;i+=2){
+ const next=parts[i+1].trim()
+ if(field.test(next)||next.startsWith('\uE000')||parts[i].includes(',')&&!/^\d/.test(next)&&!/\d$/.test(part)){
+ const type=part.match(/(?:кнопки|кнопку|кнопка|поля|поле|ссылки|ссылку|ссылка)\s+\uE000\d+\uE001$/i)
+ flush()
+ part=next.startsWith('\uE000')&&type?type[0].split(/\s/)[0]+' '+next:next
+ }else part+=parts[i]+parts[i+1]
+ }
+ flush()
+ }
+ return out
+}
+function validateSpec(text,list){
+ if(list.join('\n').length>specLimit&&text.length<=specLimit)return 'Список длиннее 30 000 символов. Сократите его или проверьте по разделам.'
+ if(text.length>specLimit)return 'ТЗ длиннее 30 000 символов. Вставьте один раздел документа.'
+ if(list.length>requirementLimit)return 'Получилось '+list.length+' требований. Оставьте до 100 строк в списке или разделите ТЗ.'
+ if(text.trim()&&!list.length)return 'Не удалось выделить требования. Добавьте их в список или уточните текст.'
+ return ''
 }
 function evidenceFor(q,items){
  const r={phrase:q.query.replace(/^дату/, 'дата'),matches:[]}
  findEvidence([r],items)
  const phrase=q.query.replace(/[^\p{L}\p{N}]+/gu,' ').trim()
- 
+
  const has=(s,w)=>(' '+s+' ').includes(' '+w+' ')
  for(const c of items){
  const s=tidy(c.text).replace(/[^\p{L}\p{N}]+/gu,' ').trim()

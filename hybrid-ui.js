@@ -1,9 +1,32 @@
 let current=0,encoder,count=0
 const comparing=()=>el('scope').value==='compare'
+let parsedSource='',edited=false
+function listForCheck(){
+ return el('items').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)
+}
+function refreshList(){
+ const text=el('phrases').value,list=listForCheck()
+ el('specCount').textContent=text.length.toLocaleString('ru')+' / 30 000 символов · до 100 требований'
+ el('extract').hidden=!text.trim()||text.length>specLimit
+ el('extracted').textContent='Требований · '+list.length+(edited?' · отредактировано':' · проверить разбор')
+ const error=validateSpec(text,list)
+ el('specError').textContent=error
+ el('specError').hidden=!error
+ update()
+}
+function extractList(){
+ parsedSource=el('phrases').value
+ edited=false
+ el('items').value=parsedSource.length>specLimit?'':splitRequirements(parsedSource).join('\n')
+ refreshList()
+}
+el('phrases').oninput=extractList
+el('items').oninput=()=>{edited=true;refreshList()}
+el('restoreList').onclick=extractList
 function update(){
  el('hint').textContent=(el('mode').value==='art'?'Декоративные повторы и ленты учитываются отдельно. ':'')+(comparing()?'Выберите 2–10 версий одного экрана. Без ТЗ сравним надписи с самым широким фреймом.':'Ищем требования на любом из выбранных экранов.')
  el('check').textContent=comparing()?'Сравнить адаптивы':'Проверить макеты'
- el('check').disabled=count<(comparing()?2:1)||count>10
+ el('check').disabled=count<(comparing()?2:1)||count>10||!!el("specError").textContent
 }
 function reset(){
  current++
@@ -14,8 +37,9 @@ el('scope').onchange=el('mode').onchange=update
 el('webDemo').onclick=()=>send({kind:'webDemo'})
 el('back').onclick=reset
 el('check').onclick=()=>{
- const list=splitRequirements(el('phrases').value)
- if(list.length>30){el('status').textContent='Получилось больше 30 пунктов. Сократите ТЗ.';return}
+ if(parsedSource!==el('phrases').value)extractList()
+ const list=listForCheck()
+ if(validateSpec(parsedSource,list))return
  el('results').replaceChildren();el('form').hidden=true;el('back').hidden=false;el('status').textContent='Читаем слои…'
  send({kind:'check',text:list.join('\n')})
 }
@@ -131,5 +155,5 @@ onmessage=async e=>{
  }
  if(task===current)renderReport(root,compareFrames(m.rows,m.visuals,m.candidates,cache),m.visuals)
 }
-tab(true);show(0);update();send({kind:'ready'})
+tab(true);show(0);extractList();send({kind:'ready'})
 

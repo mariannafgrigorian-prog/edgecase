@@ -29,9 +29,17 @@ details button small{display:block;margin-top:3px}#check{position:sticky;bottom:
 <h2 id="count">Выберите фреймы</h2><div id="screens"></div>
 <div class="line"><label>Тип макета<select id="mode"><option value="ui">Интерфейс</option><option value="art">Афиша</option></select></label><label>Сценарий<select id="scope"><option value="all">Проверка ТЗ</option><option value="compare">Адаптивы</option></select></label></div>
 <p id="hint"></p>
-<label for="phrases">Что должно быть на макете?</label>
-<textarea id="phrases" maxlength="6000" placeholder="Покажите дату и время начала мероприятия.&#10;Добавьте кнопку «Купить билет»."></textarea>
-<p>До 30 пунктов. Для проверки геометрии оставьте поле пустым.</p>
+<label for="phrases">Техническое задание</label>
+<textarea id="phrases" placeholder="Вставьте текст от заказчика или список. Например, на экране нужно показать сумму перевода, комиссию и кнопку «Перевести»."></textarea>
+<small id="specCount" aria-live="polite">До 30 000 символов · до 100 требований</small>
+<details id="extract" hidden>
+<summary id="extracted"></summary>
+<p>Проверьте разбор. Можно изменить формулировки и удалить лишние строки. Один пункт на строку.</p>
+<textarea id="items" aria-label="Выделенные требования" style="height:160px"></textarea>
+<button id="restoreList" type="button">Заново выделить из текста</button>
+</details>
+<p id="specError" class="warn" role="alert"></p>
+<p>Требования выделяются на устройстве. Для проверки только геометрии оставьте поле пустым.</p>
 <label><input id="ocr" type="checkbox" checked> Распознать текст на изображениях</label>
 <button class="primary" id="check" disabled>Проверить макеты</button>
 <p>RuBERT и OCR работают локально. Макеты остаются в Figma.</p>
