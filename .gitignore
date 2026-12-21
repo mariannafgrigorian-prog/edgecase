@@ -1,2 +1,4 @@
 .env
 history.sqlite*
+
+weights/

@@ -1,0 +1,14 @@
+{
+  "name": "EdgeCase — проверка макетов",
+  "id": "1580294738105264912",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "devAllowedDomains": ["http://localhost:4781"]
+  }
+}
+

@@ -1,0 +1,47 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{--bg:#fff;--ink:#20232b;--soft:#f4f5f8;--muted:#626979;--edge:#dedfe7;--accent:#5742d7;--ok:#13734e;--warn:#9c500b;background:var(--bg);color:var(--ink);font:13px/1.45 Inter,Segoe UI,sans-serif;margin:0;padding:16px;overflow-wrap:anywhere}
+.figma-dark body{--bg:#222328;--ink:#f5f5fa;--soft:#303139;--muted:#b8bbc9;--edge:#454752;--accent:#ad9cff;--warn:#ffc274;--ok:#71ddb0;color-scheme:dark}
+[hidden]{display:none!important}header,.line,.tabs,.stats{display:flex;align-items:center;gap:6px}header{justify-content:space-between;margin-bottom:13px}header b{font-size:18px;letter-spacing:-.6px}header b:before{content:'◩';color:var(--accent);margin-right:7px}small,p{color:var(--muted);font-size:12px}header small{color:var(--ok)}p{margin:7px 0 12px}h2{font-size:16px;margin:15px 0 8px}
+button,select,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--edge);border-radius:9px;padding:8px;cursor:pointer;min-width:0}button:hover{border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent)}
+.tabs,.stats{background:var(--soft);padding:4px;border-radius:11px}.line>* , .tabs button,.stats div{flex:1}.tabs button{background:transparent;border-color:transparent;color:var(--muted);padding:6px}.tabs button[aria-pressed=true],.line button[aria-pressed=true]{background:var(--bg);border-color:var(--edge);color:var(--accent);font-weight:600}
+label{display:block;font-size:12px;font-weight:600;margin:12px 0 5px}select,textarea,.primary,article button,details button{display:block;width:100%;margin-top:5px}textarea{resize:vertical;cursor:text;height:102px;padding:10px}input{accent-color:var(--accent);vertical-align:middle}.primary{background:#6048df;color:white;border:none;font-weight:600;padding:12px;margin-top:13px}#screens{display:flex;flex-wrap:wrap;gap:4px;max-height:68px;overflow:auto}#screens span{background:var(--soft);border-radius:6px;padding:4px 8px;font-size:12px}
+summary{cursor:pointer;font-weight:600}details{padding:11px 0;border-bottom:1px solid var(--edge)}img{display:block;max-height:230px;max-width:100%;margin:10px auto;border-radius:8px}article{padding:10px;background:var(--soft);border-radius:10px;margin-top:8px}article button,details button{text-align:left;padding:8px;font-size:12px}#back{border:0;color:var(--accent);padding-left:0;margin-top:8px}.stats div{padding:6px}.stats b{display:block;font-size:21px}.stats small{font-size:11px}summary span{display:block;font-size:11px;margin-left:15px;color:var(--muted)}.warn{color:var(--warn)}.ok{color:var(--ok)}#status{margin-top:10px;color:var(--accent)}.filters{margin:12px 0 5px}.filters button{font-size:12px}#results>details{margin-top:8px}#own{padding-bottom:12px}
+details button small{display:block;margin-top:3px}#check{position:sticky;bottom:6px;box-shadow:0 2px 8px #0002}#screens span{max-width:100%}
+.matrix{overflow:auto;max-height:310px;border:1px solid var(--edge);border-radius:10px;margin-top:12px}
+.matrix table{border-spacing:0;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+.matrix th,.matrix td{padding:6px 4px;min-width:73px;border-bottom:1px solid var(--edge);text-align:center}
+.matrix th{background:var(--soft);font-weight:600}
+.matrix th:first-child{position:sticky;left:0;text-align:left;min-width:125px;max-width:145px;padding-left:9px}
+.matrix thead th{position:sticky;top:0;z-index:1}
+.matrix thead th:first-child{z-index:2}
+.matrix small{display:block;font-weight:400;font-size:10px}
+.matrix thead small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:68px;margin:auto}
+.matrix button{width:100%;padding:6px 2px;background:var(--soft);border-color:transparent;overflow-wrap:anywhere}
+.matrix button:hover{border-color:var(--accent)}
+.matrix button+button{margin-top:3px}
+.matrix .warn{font-weight:600}
+</style>
+<header><b>EdgeCase</b><small>● На устройстве</small></header>
+<div class="tabs"><button id="mine">Мои макеты</button><button id="demo">Пример проверки</button></div>
+<!--bank-->
+<section id="own">
+<div id="form">
+<h2 id="count">Выберите фреймы</h2><div id="screens"></div>
+<div class="line"><label>Тип макета<select id="mode"><option value="ui">Интерфейс</option><option value="art">Афиша</option></select></label><label>Сценарий<select id="scope"><option value="all">Проверка ТЗ</option><option value="compare">Адаптивы</option></select></label></div>
+<p id="hint"></p>
+<label for="phrases">Что должно быть на макете?</label>
+<textarea id="phrases" maxlength="6000" placeholder="Покажите дату и время начала мероприятия.&#10;Добавьте кнопку «Купить билет»."></textarea>
+<p>До 30 пунктов. Для проверки геометрии оставьте поле пустым.</p>
+<label><input id="ocr" type="checkbox" checked> Распознать текст на изображениях</label>
+<button class="primary" id="check" disabled>Проверить макеты</button>
+<p>RuBERT и OCR работают локально. Макеты остаются в Figma.</p>
+</div>
+<button id="back" hidden>← К настройкам</button>
+<div id="status" role="status"></div>
+<div id="results"></div></section>
+<script>
+/*demo*/
+/*logic*/
+/*engine*/
+</script></html>
+

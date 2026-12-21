@@ -1,0 +1,74 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}body{margin:20px;font:13px/1.5 Inter,Arial;color:var(--figma-color-text,#202129);background:var(--figma-color-bg,white)}
+header,.line{display:flex;justify-content:space-between;align-items:center;gap:8px}header{font-size:19px;font-weight:bold;margin-bottom:14px}
+small,p{font-size:12px;color:var(--figma-color-text-secondary,#656775)}label{display:block;font-weight:600;margin-top:12px}
+input,textarea,select,button{font:inherit;color:inherit;width:100%;padding:9px;border:1px solid var(--figma-color-border,#ddd);border-radius:9px;background:var(--figma-color-bg,white);margin-top:5px}textarea{resize:vertical;min-height:105px}button{cursor:pointer;font-weight:600}button:disabled{opacity:.45;cursor:default}.primary{background:#5044e7;color:white;padding:12px;border:none}#frames{max-height:86px;overflow:auto;white-space:pre-line}article,#frames{background:var(--figma-color-bg-secondary,#f5f5fa);padding:12px;border-radius:10px;overflow-wrap:anywhere;margin-top:10px}#status{margin-top:10px}#status.error{color:var(--figma-color-text-danger,#c6312b)}select{width:43%}h2{margin:10px 0}button:hover{filter:brightness(.94)}
+</style>
+<header>EdgeCase <small>Проверка макетов</small></header>
+<form id="form">
+<b id="count">Выбор экранов</b><div id="frames"></div>
+<label>Проект<input id="title" maxlength="100" required></label>
+<label>Техническое задание<textarea id="spec" required maxlength="30000" placeholder="Вставьте требования обычным текстом"></textarea></label>
+<div id="pair" hidden><label for="code">Подключите этот компьютер один раз</label>
+<div class="line"><input id="code" type="password" autocomplete="off" placeholder="Вставьте код"><button type="button" id="connect">Получить код ↗</button></div></div>
+<div class="line"><select id="engine" aria-label="Способ анализа"><option value="cli">Codex CLI</option><option value="api">OpenAI API</option></select><button type="button" hidden id="forget">Забыть подключение</button></div>
+<p>При проверке макеты и ТЗ отправятся в OpenAI. Отчёт сохранится на компьютере. Используйте обезличенные данные.</p>
+<button class="primary" id="run" disabled>Проверить выделенные макеты</button>
+</form>
+<div role="status" id="status"></div>
+<section id="report" hidden><h2 id="score"></h2><button class="primary" id="open">Открыть полный отчёт ↗</button><button id="again">Новая проверка</button><div id="issues"></div></section>
+<script>
+const $=id=>document.getElementById(id),send=m=>parent.postMessage({pluginMessage:m},'*')
+let ids=[],busy=false,first=true
+function update(){$('run').disabled=busy||!ids.length}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ if(busy||!ids.length)return
+ const title=$('title').value.trim(),text=$('spec').value.trim(),code=$('code').value.trim()
+ if(!title||!text||(!code&&!$('pair').hidden)){$('status').textContent='Заполните все поля';return}
+ busy=true;update()
+ send({kind:'run',ids,title,text,code,engine:$('engine').value})
+ $('form').hidden=true
+}
+$('connect').onclick=()=>send({kind:'connect'})
+$('forget').onclick=()=>send({kind:'forget'})
+$('open').onclick=()=>send({kind:'open'})
+$('again').onclick=()=>{$('report').hidden=true;$('form').hidden=false}
+onmessage=e=>{
+ const m=e.data.pluginMessage
+ if(!m)return
+ if(m.kind==='paired'){
+ $('pair').hidden=m.ok
+ $('forget').hidden=!m.ok
+ $('code').value=''
+ return
+ }
+ if(m.kind==='selection'){
+ ids=m.ids
+ if(first){$('title').value=m.page.slice(0,100);first=false}
+ $('count').textContent='Выбрано экранов · '+ids.length
+ $('frames').textContent=m.names.map((name,i)=>(i+1)+'   '+name).join('\n')||'Выделите от 1 до 10 фреймов, компонентов или экземпляров на холсте.'
+ update();return
+ }
+ $('status').textContent=m.text||''
+ $('status').className=m.kind==='error'?'error':''
+ if(m.kind==='progress')return
+ busy=false;update()
+ if(m.kind==='error'){$('form').hidden=false;return}
+ if(m.kind!=='result')return
+ $('report').hidden=false
+ $('score').textContent='Покрытие ТЗ · '+m.result.score+'%'
+ $('issues').replaceChildren()
+ for(const r of m.result.rows.slice().sort((a,b)=>b.status-a.status)){
+ const card=document.createElement('article')
+ const head=document.createElement('b')
+ head.textContent=['Покрыто','Частично','Не найдено'][r.status]+' · '+r.title
+ card.append(head)
+ for(const item of r.missing){const p=document.createElement('p');p.textContent=item;card.append(p)}
+ if(r.screen){const b=document.createElement('button');b.textContent='Показать · '+m.names[r.screen-1];b.onclick=()=>send({kind:'focus',index:r.screen-1});card.append(b)}
+ $('issues').append(card)
+ }
+}
+send({kind:'ready'})
+</script></html>

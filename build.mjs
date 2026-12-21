@@ -1,5 +1,6 @@
 import {readFileSync,writeFileSync,copyFileSync} from 'node:fs'
 let s=readFileSync('index.html','utf8')
+s=s.replace('const liveAI=true','const liveAI=false')
 function sub(a,b){if(!s.includes(a))throw Error(a);s=s.replaceAll(a,()=>b)}
 sub('<script>','<script src="./vendor/tesseract.min.js"></script><script src="./browser.js"></script><script>')
 sub("location.pathname==='/demo'","!location.search.includes('upload')")
@@ -38,3 +39,5 @@ copyFileSync('sample/demo.json','docs/demo.json')
 copyFileSync('sample/Liniya.zip','docs/Liniya.zip')
 writeFileSync('docs/.nojekyll','')
 
+const offline=s.replace(/<script src="\.\/vendor\/tesseract.min.js"><\/script><script src="\.\/browser.js"><\/script>/,'').replace("fetch('./demo.json')",()=>"(async()=>new Response("+JSON.stringify(readFileSync('sample/demo.json','utf8')).replaceAll('<','\\u003c')+"))()").replaceAll("location.href='./?upload'","alert('Для проверки своих макетов запустите start.cmd')").replaceAll('Проверить свои макеты','Как проверить свои макеты')
+writeFileSync('EdgeCase-demo.html',offline)

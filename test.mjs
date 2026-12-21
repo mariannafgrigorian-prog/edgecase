@@ -68,3 +68,55 @@ test('демо содержит две версии, карты и макеты 
  assert.equal(diff(...versions.map(v=>v.rows)).filter(p=>p.kind==='fixed').length,4)
  for(const v of versions)assert.ok(v.images.every(s=>s.startsWith('data:image/png;base64,')))
 })
+const spec=runInNewContext('('+html.slice(html.indexOf('function specChanges'),html.indexOf('function specKey('))+')')
+const original=[{title:'FR-01. Сумма',quote:'Сумма',screen:2},{title:'FR-02. Чек',quote:'Чек',screen:4}]
+test('Сверка сохраняет связь с экраном и различает три типа изменений',()=>{
+ const result=spec(original,'FR-03. Статус\nFR-01. Сумма и комиссия')
+ assert.deepEqual(Array.from(result,c=>c.kind),['Изменено','Нет в новой версии','Добавлено'])
+ assert.equal(result[0].screen,2)
+ assert.equal(result[2].screen,undefined)
+})
+test('Перестановка строк и пробелы не меняют результат',()=>assert.equal(spec(original,'FR-2. Чек\nFR-01.  Сумма').length,0))
+test('Неоднозначные и неполные строки требуют исправления',()=>{
+ for(const text of ['','FR-1. А\nFR-01. Б','FR-1. А\nпродолжение'])assert.throws(()=>spec(original,text))
+})
+test('Обе версии демо связывают новую комиссию и чек с макетами',()=>{
+ for(const v of JSON.parse(readFileSync('sample/demo.json','utf8'))){
+ const changes=spec(v.rows,v.exampleSpec)
+ assert.deepEqual(Array.from(changes,c=>c.id),['4','6','7'])
+ assert.ok(changes[0].screen&&changes[1].screen&&!changes[2].screen)
+ }
+})
+
+
+import {semantic} from './ai.mjs'
+const before=[{quote:'Показать сумму',screen:4}]
+const match={old:1,kind:'same',quote:'Отобразить сумму',reason:'Перефразировка'}
+const check=matches=>semantic(before,match.quote,'cli','',async()=>({matches}))
+test('Смысловая сверка без номеров сохраняет экран',async()=>{
+ const [result]=await check([match])
+ assert.equal(result.screen,4)
+ assert.equal(result.same,true)
+})
+test('Отбрасываем пропуски, дубли и выдуманные цитаты',async()=>{
+ for(const matches of [[],[match,match],[{...match,quote:'Комиссия'}],[{...match,old:2}]])await assert.rejects(check(matches))
+})
+test('Добавленное требование не наследует прежний экран',async()=>{
+ const result=await check([{...match,kind:'missing',quote:''},{...match,old:0,kind:'added'}])
+ assert.equal(result[1].screen,0)
+})
+test('После перезапуска Figma код берётся из clientStorage',async()=>{
+ const saved=new Map()
+ const clientStorage={getAsync:k=>saved.get(k),setAsync:(k,v)=>saved.set(k,v),deleteAsync:k=>saved.delete(k)}
+ const script=readFileSync('figma/code.js','utf8')
+ for(const code of ['test-code','']){
+ const ui={postMessage(){}},requests=[]
+ const figma={clientStorage,ui,showUI(){},on(){},currentPage:{selection:[{id:'a',name:'A',type:'FRAME',width:10,height:10,exportAsync:async()=>[]} ]},base64Encode:()=>''}
+ runInNewContext(script,{figma,__html__:'',fetch:async(url,options)=>{requests.push(options.headers['X-EdgeCase']);return {ok:true,json:async()=>({id:1})}}})
+ await ui.onmessage({kind:'ready'})
+ await ui.onmessage({kind:'run',ids:['a'],code})
+ assert.deepEqual(requests,['test-code','test-code'])
+ if(!code)await ui.onmessage({kind:'forget'})
+ }
+ assert.equal(saved.size,0)
+})
