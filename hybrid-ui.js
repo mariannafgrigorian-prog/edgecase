@@ -20,21 +20,19 @@ el('check').onclick=()=>{
 }
 function renderReport(root,rows,frames){
  const compare=comparing()
- const changed=rows.filter(r=>r.diff).length
- const review=r=>!r.found||r.uncertain||r.conflict||compare&&r.diff
- const missing=rows.filter(review).length
+ const {review,changed,remaining,confirmed}=reportCounts(rows,compare)
  const summary=add(root,'div','')
  root.prepend(summary)
  add(summary,'h2',compare?'Сравнение адаптивов':'Сверка требований')
  const stats=add(summary,'div','');stats.className='stats'
- for(const [number,label] of [[rows.length,'Пунктов'],[compare?changed:rows.filter(r=>r.found).length,compare?'Различий':'Найдено'],[missing,'Требуют проверки']]){
+ for(const [number,label] of [[rows.length,'Пунктов'],[compare?changed:confirmed,compare?'Есть различия':'Найдено'],[remaining,compare?'Ещё проверить':'Требуют проверки']]){
  const cell=add(stats,'div','');add(cell,'b',number);add(cell,'small',label)
  }
  if(compare&&!changed&&rows.some(r=>r.found&&!r.uncertain))add(summary,'p','Различий в найденных значениях не обнаружено.')
  add(summary,'p',compare?'Нажмите ячейку для перехода к макету. Прочерк означает пропуск, ? — возможное совпадение. Под таблицей доступны исходные тексты.':'Нажмите строку для перехода к слою. Текст кнопки не подтверждает действие.')
  const tabs=add(summary,'div','');tabs.className='tabs filters'
  const list=add(summary,'div','')
- const options=[['Все',r=>true],compare?['Различия',r=>r.diff]:['Похожие',r=>r.cells.some(c=>c&&!c.exact)],['Требуют проверки',review]]
+ const options=[['Все',r=>true],compare?['Различия',r=>r.diff]:['Найдено',r=>!review(r)],[compare?'Ещё проверить':'Требуют проверки',r=>review(r)&&!(compare&&r.diff)]]
  function draw(idx){
  list.replaceChildren()
  Array.from(tabs.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===idx))

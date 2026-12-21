@@ -80,6 +80,42 @@ function facts(q,items){
  if(!values.length)return null
  return {...values[0],values,conflict:values.length>1}
 }
+function transferEvidence(q,items){
+ if(q.literal||/\d/.test(q.query))return undefined
+ const name=/^(?:имя|фио) получателя$/.test(q.query)
+ const bank=/^банк[а]? получателя$/.test(q.query)
+ const total=/^(?:итог[о]?|всего)(?: к списанию)?$/.test(q.query)
+ const balance=/^(?:доступный остаток|доступный баланс)(?: в рублях)?$/.test(q.query)
+ if(!(name||bank||total||balance))return undefined
+ const explicit=items.find(c=>{
+ const s=tidy(c.text)
+ if(total)return /^(?:итого?|всего к списанию|к списанию|общая сумма к списанию)(?:$|[\s:·—])/u.test(s)
+ if(balance)return /^(?:доступно|доступный остаток|доступный баланс|остаток по карте)(?:$|[\s:·—])/u.test(s)
+ return s===q.query||s.startsWith(q.query+':')
+ })
+ const hit=(c,label,weak=false)=>({...c,label,value:tidy(c.text),uncertain:weak||!!c.ocr})
+ if(explicit)return hit(explicit,'Найдена подпись')
+ // Categories with different financial meanings must not match on similarity alone.
+ if(total||balance)return null
+ const people=items.filter(c=>/^[А-ЯЁ][а-яё-]{1,30}\s+[А-ЯЁ]\.?$/u.test(c.text.trim()))
+ const banks=items.filter(c=>/^(?:банк\s+(?!отправителя|получателя|списания)[а-яёa-z0-9-]+|[а-яёa-z-]+банк)(?:\s|$|[·,])/i.test(tidy(c.text)))
+ const nearby=(p,b)=>p.box&&b.box&&Math.abs(p.box.x-b.box.x)<80&&Math.abs(p.box.y-b.box.y)<85
+ const pairs=people.flatMap(p=>banks.filter(b=>nearby(p,b)).map(b=>({p,b})))
+ const native=pairs.filter(({p,b})=>!p.ocr&&!b.ocr)
+ const transfer=items.some(c=>/^(?:сумма перевода|перевести|получатель|перевод по номеру)/.test(tidy(c.text)))
+ if(native.length===1&&transfer){
+ const {p,b}=native[0]
+ return hit(name?p:b,'Имя и банк рядом в блоке перевода')
+ }
+ const possible=(name?people:banks)[0]
+ return possible?hit(possible,'Возможное совпадение',true):null
+}
+function reportCounts(rows,compare){
+ const review=r=>!!(!r.found||r.uncertain||r.conflict||(compare&&r.diff))
+ const changed=rows.filter(r=>r.diff).length
+ const remaining=rows.filter(r=>review(r)&&!(compare&&r.diff)).length
+ return {review,changed,remaining,confirmed:rows.filter(r=>!review(r)).length}
+}
 function compareFrames(rows,frames,candidates,cache){
  return rows.map(row=>{
  const q=intent(row.phrase)
@@ -87,6 +123,8 @@ function compareFrames(rows,frames,candidates,cache){
  const items=candidates.filter(c=>c.frame===i)
  const exact=row.matches.find(h=>h.frame===i)
  if(q.manual)return null
+ const transfer=transferEvidence(q,items)
+ if(transfer!==undefined)return transfer
  const data=facts(q,items)
  if(data)return data
  if(exact)return {...exact,text:row.phrase,label:'Дословно',exact:true,value:q.query}

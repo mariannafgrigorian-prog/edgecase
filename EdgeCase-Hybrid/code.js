@@ -30,7 +30,7 @@ figma.ui.onmessage=m=>{
  for(const item of layers[i]){
  if(!item.value||item.value.length>240)continue
  if(candidates.length>=350)throw Error('limit')
- candidates.push({text:item.node.characters,frame:i,name:frames[i].name,index:hits.push(item.node)-1})
+ candidates.push({box:item.node.absoluteBoundingBox,text:item.node.characters,frame:i,name:frames[i].name,index:hits.push(item.node)-1})
  }}
  const rows=phrases.map(phrase=>{
   const matches=[]
