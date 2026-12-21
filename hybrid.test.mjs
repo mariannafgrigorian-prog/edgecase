@@ -107,3 +107,12 @@ test('Одиночное имя не подтверждает роль, итог
  assert.equal(compare('Итог к списанию',[['Итого к списанию 5000 ₽']]).found,1)
  assert.equal(compare('Доступный остаток',[['Доступно 500 ₽']]).found,1)
 })
+
+test('Кнопка демо открывает только публичный пример без данных проверки',()=>{
+ let url
+ const figma={showUI(){},on(){},ui:{},openExternal:x=>url=x}
+ vm.runInNewContext(read('EdgeCase-Hybrid/code.js'),{figma,__html__:''})
+ figma.ui.onmessage({kind:'webDemo',text:'private'})
+ assert.equal(url,'https://mariannafgrigorian-prog.github.io/edgecase/')
+ assert.ok(read('hybrid-ui.js').includes("el('webDemo').onclick=()=>send({kind:'webDemo'})"))
+})

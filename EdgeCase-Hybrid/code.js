@@ -7,6 +7,7 @@ figma.on('currentpagechange',refresh)
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim()
 let hits=[]
 figma.ui.onmessage=m=>{
+ if(m.kind==='webDemo')return figma.openExternal('https://mariannafgrigorian-prog.github.io/edgecase/')
  if(m.kind==='ready')return refresh()
  if(m.kind==='focus'){
   const node=hits[m.index]

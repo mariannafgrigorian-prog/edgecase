@@ -11,6 +11,7 @@ function reset(){
  el('status').textContent='';el('results').replaceChildren();update()
 }
 el('scope').onchange=el('mode').onchange=update
+el('webDemo').onclick=()=>send({kind:'webDemo'})
 el('back').onclick=reset
 el('check').onclick=()=>{
  const list=splitRequirements(el('phrases').value)

@@ -8,6 +8,7 @@ manifest.id='1580294738105264915'
 fs.writeFileSync(dir+'manifest.json',JSON.stringify(manifest,null,2))
 let code=read('EdgeCase-AI/code.js')
 .replace('candidates.push({text:', 'candidates.push({box:item.node.absoluteBoundingBox,text:')
+.replace("if(m.kind==='ready')","if(m.kind==='webDemo')return figma.openExternal('https://mariannafgrigorian-prog.github.io/edgecase/')\n if(m.kind==='ready')")
 .replace('width:410','width:560')
 .replaceAll('name:frames[i].name','frame:i,name:frames[i].name').replace('const frames=selected()','const frames=selected().sort((a,b)=>b.width-a.width)')
 .replace('function refresh(){','let generation=0;function refresh(){generation++;')
