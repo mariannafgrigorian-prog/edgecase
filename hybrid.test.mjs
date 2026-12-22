@@ -108,13 +108,11 @@ test('Одиночное имя не подтверждает роль, итог
  assert.equal(compare('Доступный остаток',[['Доступно 500 ₽']]).found,1)
 })
 
-test('Кнопка демо открывает только публичный пример без данных проверки',()=>{
- let url
- const figma={showUI(){},on(){},ui:{},openExternal:x=>url=x}
- vm.runInNewContext(read('EdgeCase-Hybrid/code.js'),{figma,__html__:''})
- figma.ui.onmessage({kind:'webDemo',text:'private'})
- assert.equal(url,'https://mariannafgrigorian-prog.github.io/edgecase/')
- assert.ok(read('hybrid-ui.js').includes("el('webDemo').onclick=()=>send({kind:'webDemo'})"))
+test('Hybrid работает внутри Figma без перехода в браузер',()=>{
+ for(const p of ['hybrid.html','hybrid-ui.js','EdgeCase-Hybrid/code.js']){
+  assert.doesNotMatch(read(p),/webDemo|openExternal|Демо на сайте/)
+ }
+ assert.deepEqual(JSON.parse(read('EdgeCase-Hybrid/manifest.json')).networkAccess.allowedDomains,['none'])
 })
 
 test('Абзац заказчика → 9 требований, 2 пропуска, комиссия 0% и 2%',()=>{
